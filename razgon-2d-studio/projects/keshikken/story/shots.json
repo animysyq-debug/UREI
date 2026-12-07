@@ -1,0 +1,396 @@
+{
+"title": "КЕШІККЕН ОҚУШЫ — хук",
+"duration": 79.74,
+"shots": [
+{
+"id": "H01",
+"start": 0,
+"end": 0.5,
+"scene": 1,
+"line": ""
+},
+{
+"id": "H02",
+"start": 0.5,
+"end": 1.7,
+"scene": 1,
+"line": "",
+"in": {
+"type": "smash"
+}
+},
+{
+"id": "H03",
+"start": 1.7,
+"end": 2.9,
+"scene": 1,
+"line": ""
+},
+{
+"id": "H04",
+"start": 2.9,
+"end": 3.9,
+"scene": 1,
+"line": "",
+"in": {
+"type": "flash",
+"dur": 0.25
+}
+},
+{
+"id": "H05",
+"start": 3.9,
+"end": 5.0,
+"scene": 1,
+"line": ""
+},
+{
+"id": "H06",
+"start": 5.0,
+"end": 6.6,
+"scene": 1,
+"line": "",
+"in": {
+"type": "dip",
+"dur": 0.4
+}
+},
+{
+"id": "H07",
+"start": 6.6,
+"end": 8.1,
+"scene": 1,
+"line": ""
+},
+{
+"id": "H08",
+"start": 8.1,
+"end": 10.2,
+"scene": 1,
+"line": ""
+},
+{
+"id": "H09",
+"start": 10.2,
+"end": 11.9,
+"scene": 1,
+"line": ""
+},
+{
+"id": "H10",
+"start": 11.9,
+"end": 13.9,
+"scene": 2,
+"line": "",
+"in": {
+"type": "whip",
+"dir": 1
+}
+},
+{
+"id": "H11",
+"start": 13.9,
+"end": 15.6,
+"scene": 2,
+"line": ""
+},
+{
+"id": "H12",
+"start": 15.6,
+"end": 18.6,
+"scene": 2,
+"line": ""
+},
+{
+"id": "H13",
+"start": 18.6,
+"end": 20.0,
+"scene": 3,
+"line": "",
+"in": {
+"type": "flash",
+"dur": 0.15
+}
+},
+{
+"id": "H14",
+"start": 20.0,
+"end": 21.0,
+"scene": 3,
+"line": ""
+},
+{
+"id": "H15",
+"start": 21.0,
+"end": 22.3,
+"scene": 3,
+"line": ""
+},
+{
+"id": "H16",
+"start": 22.3,
+"end": 24.7,
+"scene": 4,
+"line": ""
+},
+{
+"id": "H17",
+"start": 24.7,
+"end": 26.2,
+"scene": 4,
+"line": "",
+"in": {
+"type": "zoom",
+"dur": 0.2
+}
+},
+{
+"id": "H18",
+"start": 26.2,
+"end": 29.4,
+"scene": 4,
+"line": ""
+},
+{
+"id": "H19",
+"start": 29.4,
+"end": 30.5,
+"scene": 5,
+"line": ""
+},
+{
+"id": "H20",
+"start": 30.5,
+"end": 31.4,
+"scene": 5,
+"line": ""
+},
+{
+"id": "H21",
+"start": 31.4,
+"end": 32.0,
+"scene": 5,
+"line": ""
+},
+{
+"id": "H22",
+"start": 32.0,
+"end": 34.4,
+"scene": 5,
+"line": ""
+},
+{
+"id": "H23",
+"start": 34.4,
+"end": 36.47,
+"scene": 5,
+"line": ""
+},
+{
+"id": "H24",
+"start": 36.47,
+"end": 38.3,
+"scene": 6,
+"line": "",
+"in": {
+"type": "smash"
+}
+},
+{
+"id": "H25",
+"start": 38.3,
+"end": 40.3,
+"scene": 6,
+"line": "",
+"in": {
+"type": "fade",
+"dur": 0.3
+}
+},
+{
+"id": "H26",
+"start": 40.3,
+"end": 42.4,
+"scene": 6,
+"line": "",
+"in": {
+"type": "dip",
+"dur": 0.3
+}
+},
+{
+"id": "H27",
+"start": 42.4,
+"end": 43.7,
+"scene": 6,
+"line": "",
+"in": {
+"type": "smash"
+}
+},
+{
+"id": "H28",
+"start": 43.7,
+"end": 45.2,
+"scene": 6,
+"line": ""
+},
+{
+"id": "H29",
+"start": 45.2,
+"end": 46.9,
+"scene": 6,
+"line": ""
+},
+{
+"id": "H30",
+"start": 46.9,
+"end": 47.9,
+"scene": 6,
+"line": ""
+},
+{
+"id": "H31",
+"start": 47.9,
+"end": 50.7,
+"scene": 6,
+"line": ""
+},
+{
+"id": "H32",
+"start": 50.7,
+"end": 53.6,
+"scene": 6,
+"line": ""
+},
+{
+"id": "H33",
+"start": 53.6,
+"end": 54.6,
+"scene": 6,
+"line": "",
+"in": {
+"type": "dip",
+"dur": 0.3
+}
+},
+{
+"id": "H34",
+"start": 54.6,
+"end": 55.8,
+"scene": 6,
+"line": "",
+"in": {
+"type": "smash"
+}
+},
+{
+"id": "H35",
+"start": 55.8,
+"end": 57.8,
+"scene": 7,
+"line": "",
+"in": {
+"type": "iris",
+"at": [
+0.4,
+0.45
+]
+}
+},
+{
+"id": "H36",
+"start": 57.8,
+"end": 60.0,
+"scene": 7,
+"line": ""
+},
+{
+"id": "H37",
+"start": 60.0,
+"end": 61.4,
+"scene": 7,
+"line": "",
+"in": {
+"type": "smash"
+}
+},
+{
+"id": "H38",
+"start": 61.4,
+"end": 62.6,
+"scene": 7,
+"line": "",
+"in": {
+"type": "smash"
+}
+},
+{
+"id": "H39",
+"start": 62.6,
+"end": 63.7,
+"scene": 7,
+"line": "",
+"in": {
+"type": "smash"
+}
+},
+{
+"id": "H40",
+"start": 63.7,
+"end": 64.8,
+"scene": 7,
+"line": "",
+"in": {
+"type": "smash"
+}
+},
+{
+"id": "H41",
+"start": 64.8,
+"end": 66.8,
+"scene": 7,
+"line": ""
+},
+{
+"id": "H42",
+"start": 66.8,
+"end": 69.4,
+"scene": 7,
+"line": "",
+"in": {
+"type": "fade",
+"dur": 0.4
+}
+},
+{
+"id": "H43",
+"start": 69.4,
+"end": 73.0,
+"scene": 7,
+"line": ""
+},
+{
+"id": "H44",
+"start": 73.0,
+"end": 75.0,
+"scene": 8,
+"line": "",
+"in": {
+"type": "dip",
+"dur": 0.5
+}
+},
+{
+"id": "H45",
+"start": 75.0,
+"end": 79.74,
+"scene": 8,
+"line": "",
+"in": {
+"type": "fade",
+"dur": 0.5
+}
+}
+]
+}

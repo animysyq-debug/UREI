@@ -1,0 +1,18 @@
+{
+  "name": "razgon-2d-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Razgon 2D Studio: code-rendered cinematic stick-figure story videos (2D canvas + Three.js), rendered frame-by-frame",
+  "dependencies": {
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/fredoka": "5.1.0",
+    "@fontsource/nunito": "5.1.0",
+    "@fontsource/playfair-display": "5.1.0",
+    "@fontsource/pt-serif": "^5.3.1",
+    "@fontsource/rubik": "^5.3.1",
+    "@fontsource/russo-one": "^5.3.1",
+    "playwright": "1.56.0",
+    "three": "0.169.0"
+  }
+}

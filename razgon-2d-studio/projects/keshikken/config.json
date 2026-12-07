@@ -1,0 +1,23 @@
+{
+  "title": "КЕШІККЕН ОҚУШЫ",
+  "aspect": "16:9",
+  "resolution": "1080p",
+  "fps": 30,
+  "style": "urei",
+  "voiceover": "input/voiceover.mp3",
+  "script": null,
+  "duration": 524.112,
+  "captions": false,
+  "bars": "none",
+  "fadeIn": 0,
+  "fadeOut": 0.0,
+  "music": {
+    "enabled": false,
+    "gainDb": -17
+  },
+  "sfx": {
+    "enabled": true,
+    "gainDb": -6
+  },
+  "loudness": -14
+}
