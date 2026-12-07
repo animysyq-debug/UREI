@@ -121,7 +121,7 @@ export function blueprint(g, t, o = {}) {
   if (door14 > 0) { const x = x0 + 11.75 * rw; g.save(); g.globalAlpha = door14; g.strokeStyle = P.paper.red; g.lineWidth = 4; g.setLineDash([10, 8]); g.beginPath(); g.moveTo(x, yC0); g.lineTo(x, yC0 - 46); g.arc(x, yC0, 46, -Math.PI / 2, 0); g.stroke(); g.setLineDash([]);
     g.fillStyle = P.paper.red; g.font = 'italic 700 34px "Engrave"'; g.textAlign = 'center'; g.fillText('14?', x + 10, yC0 + 50); g.restore(); }
   if (circle14 > 0) { const x = x0 + 11.75 * rw; g.strokeStyle = P.paper.red; g.lineWidth = 5; g.beginPath(); g.ellipse(x, yC0 - 10, 110 * circle14, 80 * circle14, -0.2, 0, 7); g.stroke(); }
-  g.fillStyle = P.paper.ink; g.font = 'italic 400 34px "Engrave"'; g.textAlign = 'left'; g.fillText(title, x0, H * 0.14);
+  g.fillStyle = P.paper.ink; g.font = 'italic 400 34px "Engrave"'; g.textAlign = 'left'; g.fillText(title, x0, H * 0.175);
 }
 // cross-section: thirteen small graves under the foundation slab (engraving)
 export function graveSection(g, t, o = {}) {

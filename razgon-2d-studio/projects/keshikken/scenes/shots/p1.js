@@ -90,9 +90,9 @@ R('P13e', (g, t) => { const C = corridor(g, t, { dz: 9 + t * 0.4, x: -260 }, { d
 
 // ---------- SCENE 14 ----------
 R('P14a', (g, t) => { push(g, 1.04 + t * 0.01); schoolFront(g, t, { lit: -1 }); snowfall(g, t, { n: 100 });
-  const yr = Math.round(lerp(1977, 2026, ease.inOut(prog(t, 0.2, 3.8)))); g.fillStyle = alpha('#000', 0.5); g.fillRect(W * 0.38, H * 0.84, W * 0.24, 110); chalkText(g, String(yr), W / 2, H * 0.89, { size: 90, seed: yr }); frame(g, t); });
+  const yr = Math.round(lerp(1977, 2026, ease.inOut(prog(t, 0.2, 3.8)))); g.fillStyle = alpha('#000', 0.5); g.fillRect(W * 0.38, H * 0.70, W * 0.24, 110); chalkText(g, String(yr), W / 2, H * 0.75, { size: 90, seed: yr }); frame(g, t); });
 R('P14b', (g, t) => { push(g, 1 + t * 0.02); watchDesk(g, t); saken(g, W * 0.3, H * 1.02, 1.5, { t, facing: 1, rim: '#ffd090', rimDir: [-0.6, -0.6] });
-  chalkText(g, '2004', W - 220, 140, { size: 80, font: 'Engrave', glowA: 0.1, seed: 4 }); frame(g, t); });
+  chalkText(g, '2004', W - 220, 210, { size: 80, font: 'Engrave', glowA: 0.1, seed: 4 }); frame(g, t); });
 R('P14c', (g, t) => { g.fillStyle = '#0a0806'; g.fillRect(0, 0, W, H); push(g, 1 + t * 0.05);
   g.fillStyle = '#2a1e14'; g.beginPath(); g.roundRect(W * 0.2, H * 0.25, W * 0.6, H * 0.5, 30); g.fill(); const on = t < 0.8 ? flicker(t, 1, 0.5, 3, 20) : 0;
   g.fillStyle = on ? alpha('#ffb860', 0.85 * on) : '#140c06'; g.fillRect(W * 0.26, H * 0.32, W * 0.34, H * 0.14); g.strokeStyle = INK; g.lineWidth = 3; for (let k = 0; k < 12; k++) { g.beginPath(); g.moveTo(W * 0.27 + k * 50, H * 0.33); g.lineTo(W * 0.27 + k * 50, H * 0.36 + (k % 2) * 16); g.stroke(); }
