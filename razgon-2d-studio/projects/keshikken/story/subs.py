@@ -6,6 +6,21 @@ import json, os, re, difflib
 H = os.path.dirname(os.path.abspath(__file__)); P = os.path.dirname(H)
 script = json.load(open(os.path.join(P, 'timeline', 'words.json')))['words']
 wh = json.load(open(os.path.join(P, 'timeline', 'whisper_full.json')))
+# the voice behind the door (351–361) was missed by the full pass: patched from a segment re-run
+seg = [[355.6, 356.6, 'Айбек,'], [356.6, 357.6, 'мұндамын,'], [357.8, 358.4, 'көмектес,'], [358.8, 359.1, 'мұнда'], [359.1, 360.0, 'қараңғы.'], [360.3, 361.0, 'Үшінші']]
+import glob
+for a, b, f in [(361, 379, 'w361'), (286, 298, 'w286'), (398, 411, 'w398')]:   # segment re-runs (more reliable)
+    fp = os.path.join(P, 'timeline', f'seg_{f}.json')
+    if os.path.exists(fp): wh = [w for w in wh if not a <= w[0] < b] + json.load(open(fp))
+wh = sorted([w for w in wh if not 351 <= w[0] < 361] + seg)
+# the VO reads two things differently from the script:
+#  · the narrator's 'иттердің бәрі бірдей тына қалды.' comes AFTER the selfie lines
+#  · the board text 'Мен де оқығым келеді.' is read aloud (291.5–294.4)
+W_ = [w['word'] for w in script]
+i0 = W_.index('иттердің'); dogs = [dict(w) for w in script[i0:i0 + 5]]; dogs[0]['word'] = 'Иттердің'; del script[i0:i0 + 5]
+W_ = [w['word'] for w in script]; i1 = W_.index('өтінем...') + 1; script[i1:i1] = dogs
+W_ = [w['word'] for w in script]; i2 = next(k for k in range(len(W_)) if W_[k] == 'бар...' and W_[k - 1] == 'жазу') + 1
+script[i2:i2] = [{'word': x, 'start': 291.5, 'end': 294.4} for x in ['Мен', 'де', 'оқығым', 'келеді.']]
 snd = json.load(open(os.path.join(H, 'sound.json')))
 TOP, BOT = 108, 132
 
@@ -38,6 +53,10 @@ while i < len(times):
         for k in range(i, j): times[k] = [script[k]['start'], script[k]['end']]
     else:
         L = [max(1, len(norm(script[k]['word']))) for k in range(i, j)]; tot = sum(L); c = t0
+        need = 0.075 * tot + 0.25 * len(L)
+        if t1 - t0 > need + 0.8:                     # a pause sits in the gap: pack words to its speech side
+            after_stop = i > 0 and re.search(r'[.!?…]$', script[i - 1]['word'])
+            c = t1 - need if after_stop else t0; t1 = c + need; t0 = c
         for k, l in zip(range(i, j), L): d = (t1 - t0) * l / tot; times[k] = [c, c + d]; c += d
     i = j
 print(f'anchored {n_anch}/{len(script)} words')
@@ -57,13 +76,22 @@ for k, w in enumerate(script):
     elif re.search(r'[,:—;]$', wd) and len(' '.join(script[x]['word'] for x in cur)) > 34: flush()
 flush()
 
-WALL = [(v['start'], v['end']) for v in snd['voiceFx']] + [(30.3, 37.5), (504.6, 507.6)]
-def style(t0, t1): return 'W' if any(min(t1, b) - max(t0, a) > 0.5 * (t1 - t0) for a, b in WALL) else 'N'
+# hook 'Ай... бек...' is one held word in the VO: show it as one cue
+for n in range(len(cues) - 1):
+    if [script[k]['word'] for k in cues[n]] == ['Ай...'] and [script[k]['word'] for k in cues[n + 1]] == ['бек...']:
+        times[cues[n][0]] = [32.3, 32.8]; times[cues[n + 1][0]] = [32.8, 33.6]; cues[n] += cues.pop(n + 1); break
+for n in range(len(cues) - 1):                    # 'Ха-ха... ха-ха-ха...' (496 s) is one laugh
+    if [script[k]['word'] for k in cues[n]] == ['Ха-ха...'] and [script[k]['word'] for k in cues[n + 1]] == ['ха-ха-ха...']:
+        cues[n] += cues.pop(n + 1); break
+# voices from inside the wall: the calls, the door, the children, Aibek's child voice, the layered ending
+WALL = [(30, 35), (291.3, 294.6), (326.9, 328.2), (334.7, 336.2), (355.4, 360.2), (394.3, 397.8), (428.1, 431.4), (503.3, 505.4)]
+def style(t0, t1): m = (t0 + t1) / 2; return 'W' if any(a <= m <= b for a, b in WALL) else 'N'
 out = []
 for n, c in enumerate(cues):
     t0 = times[c[0]][0] - 0.08; t1 = times[c[-1]][1] + 0.45
     nxt = times[cues[n + 1][0]][0] - 0.12 if n + 1 < len(cues) else 524.0
     t1 = min(max(t1, t0 + 0.8), nxt)
+    if t1 - t0 < 0.6: t0 = max(out[-1][1] + 0.04 if out else 0, t1 - 0.6)
     out.append((round(t0, 2), round(t1, 2), ' '.join(script[k]['word'] for k in c), style(t0, t1)))
 for a, b in zip(out, out[1:]): assert a[1] <= b[0] + 1e-6, (a, b)
 
