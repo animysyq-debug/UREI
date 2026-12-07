@@ -235,9 +235,9 @@ registerShot('H40', { draw(g, t) { g.fillStyle = '#1a0a05'; g.fillRect(0, 0, W, 
   beadsHandsECU(g, W / 2, H / 2, 1.15, { t, squeeze: ease.out(prog(t, 0.1, 0.6)), slide: t * 2 }); frame(g, t, P.fire.orn); } });
 registerShot('H41', { draw(g, t) {   // [ҮЗІЛІС 2с] — a single ink drop falls in slow motion onto the empty cell
   g.save(); push(g, 2.3, W * 0.78, H * 0.78); register(g, t, { inkP: 1, wet: 0.5, highlightRow: 8 }); g.restore();
-  const k = prog(t, 0, 1.2), x = W * 0.62, y = lerp(-60, H * 0.72, ease.in(k));
+  const k = prog(t, 0, 1.2), x = W * 0.895, y = lerp(-60, H * 0.665, ease.in(k));
   if (k < 1) { g.fillStyle = '#07060c'; g.beginPath(); g.ellipse(x, y, 16, 22 + 8 * k, 0, 0, 7); g.fill(); glow(g, x - 5, y - 8, 10, '#ffffff', 0.3); }
-  else inkBloom(g, x, H * 0.72, ease.out(prog(t, 1.2, 2)), { maxR: 160 });
+  else inkBloom(g, x, H * 0.665, ease.out(prog(t, 1.2, 2)), { maxR: 110 });
   frame(g, t, '#8a6a40'); } });
 registerShot('H42', { draw(g, t) {
   const C = corridor(g, t, { dz: 12 + t * 0.6, x: -260 }, { door14: 0.3, light: 0.35 }); const p = C.pr(0.3, 0, 31); ghost(g, p[0], p[1], p[2] * 0.0046, { t });
