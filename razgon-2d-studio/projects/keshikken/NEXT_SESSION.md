@@ -65,6 +65,26 @@ Comparison: `references/compare_ref_vs_mine.png` (top row = reference, bottom = 
 6. **Light:** a strong red/moon backlight, a halo around the figure, volumetric lighting, a ground shadow. v1 is flat.
 7. **Composition:** the monster large in the foreground (40–60 % of the frame); in v1 the figures are tiny in the distance.
 
+### 3b. Aibek and Dana compared with the PDF: «тым ұсқынсыз» ("far too ugly", user, 2026-12-08)
+Comparison: `references/compare_pdf_aibek_dana.png` (top = PDF page 2, A3 + A1; bottom = v1).
+
+| PDF (correct) | v1 Aibek/Dana (wrong) |
+|---|---|
+| Realistic proportions, head ≈ 1/7 of the body; thin neck, shoulders, long legs | Head the size of the body, capsule body like a "gingerbread man" or toddler |
+| Detailed **profile** in close-ups: nose, lips, chin, forehead line, hair and feathers | A round dome with a big white dot, no face profile |
+| Rim light **only on the side facing the light**, thin (1–2 px) | A thick contour around the whole figure (looks like a sticker) |
+| Figure at the 1/3 line, small in the landscape, or a large profile that breaks out of the frame | Figures cut off at the bottom edge, composition by chance |
+| Silhouette alone shows who it is: clothing hem, hair, objects in hand | Dana's braid is a "caterpillar" of beads, Aibek has no shape |
+| Eyes: a small white dot (humans) | Dot too big, at cartoon scale |
+
+**Spec for v2:**
+- **Aibek:** a 15–16 year-old teen, slim and tall; hoodie/jacket with a hood on the back (sleeves and folds shown in silhouette); phone in hand with its light on his face.
+  Profile close-up like A3: nose, lips and chin outline, hair strands sticking out.
+- **Dana:** a teenage girl of the same height; one long braid drawn as a real plait (not a bead chain); coat with a scarf.
+  A тұмар (triangle amulet) on her neck as a small red accent. Her profile is softer.
+- Both 1:7 proportions, walking/turning poses (knees and elbows bend), rim light on one side only.
+- Before building shots: render a turnaround sheet (front, side, back) + a profile close-up, place it next to the PDF A3/A1, and get the user's approval.
+
 ## 4. Plan for v2 (do it in this order; nothing moves forward without a reference comparison)
 1. **Character sheet first.** In `scenes/lib/` build detailed rigs using bezier paths:
    - `ghostBoy` (the late student, **back view or face hidden in shadow**: long bony fingers, sleeves too long,
